@@ -1,0 +1,1 @@
+For a tutorial on PEGylated proteins we have recently published a book chapter, which can be found [here](http://cgmartini.nl/images/structural-genomics-chap18.pdf).
