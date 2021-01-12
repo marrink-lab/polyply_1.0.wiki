@@ -40,5 +40,5 @@ In order to generate coordinates you have two options for setting the system siz
 ```
 polyply gen_coords -p system.top -o melt.gro -name PEO -dens 1100 -mf 8000
 ``` 
-Once you have generated your melt you fill need to first run an energy minimization, followed by a short NpT equilibriation. In order to generate the polymer blend you simply have to generate an itp file for PS as well. Subsequently simply add it to your your topology file and run the command above again. This will generate the polymer blend. 
+This should take about 3 minuets on a single CPU provided you installed numba. Once you have generated your melt you fill need to first run an energy minimization, followed by a short NpT equilibriation. In order to generate the polymer blend you simply have to generate an itp file for PS as well. Subsequently simply add it to your your topology file and run the command above again. This will generate the polymer blend. 
  
