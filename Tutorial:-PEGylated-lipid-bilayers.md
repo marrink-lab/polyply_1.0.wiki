@@ -74,7 +74,7 @@ W  201 8202
 ; resname start stop  inside-out  x  y  z    a  b  c
 W  1  2   out               4.0 4.0 10.  4.1 4.1 1.5
 ``` 
-Now we invoke the rectangle directive, which looks very similar to the the previous directive. However, in this case the syntax is: `<resname> <starting resid> <last resid> <x> <y> <z> <a> <b> <c>`, where we specify a point and three distances along (a,b,c) from a central point to the faces of a rectangle. Together with the keyword `out` it means all water molecules need to be outside a rectangle defined by this syntax. Having edited all files run the following command:
+Now we invoke the rectangle directive, which looks very similar to the the previous directive. However, in this case the syntax is: `<resname> <starting resid> <last resid> <in or out> <x> <y> <z> <a> <b> <c>`, where we specify a point and three distances along (a,b,c) from a central point to the faces of a rectangle. Together with the keyword `out` it means all water molecules need to be outside a rectangle defined by this syntax. Having edited all files run the following command:
 ```
 polyply gen_coords -p system.top -o struct.gro -res PEO OHter -c start.pdb -name test -box 8.0 8.0 20.0 -split POPC:HEAD-NH3:TAIL-PO4,GL1,GL2,C1A,D2A,C3A,C4A,C1B,C2B,C3B,C4B -b build_file.bld
 ```
