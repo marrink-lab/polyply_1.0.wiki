@@ -3,25 +3,22 @@ UNDER CONSTRUCTION
 ## 1 - Introduction
 Polyply facilitates the generation of polymer melts. This tutorial illustrates how to setup an atomistic melt for different homo-polymers and a statistical copolymer and how to deal with tacticity. In this tutorial we will consider poly(methyl acrylate) (PMA) and poly(methyl methacrylate) (PMMA) using the GROMOS 2016H66 force-field. 
 
-## 2a - Generating a residue graph with appropriate chirality/tacticity
+## 2 - Generating a residue graph with appropriate chirality/tacticity
 Both PMMA and PMA contain a chiral center in the monomeric repeat unit, which gives rise to tacticity in those polymers. Tacticity essentially describes the relative chirality of neighboring monomeric repeat units. In atactic polymers, the distribution is completely random, whereas in isotactic polymers all monomeric repeat units have the same chirality. In polyply the chirality has to be set as a node attribute in the residue graph. Internally the labels R and S are used for vinyl polymers. However, it should be noted that these are not necessarily corresponding to the IUPAC definitions of R and S. They are rather used as relative labels (i.e. two monomeric repeat units of S have the same chirality while R and S have opposite chirality). Thus a polymer of pure S or pure R would be considered isotactic, whereas a statistical distribution would be atactic. To generate the sequence for any linear polymer and add a label such as chirality to it, we use the polyply gen_seq tool as follows:
 ```
-gen_seq -from_string <name:#monomers:1:resname-1.0> -o polymer.json -name polymer -seq name -label chiral:R-0.5,S-0.5
+polyply gen_seq -from_string <name:#monomers:1:resname-1.0> -o polymer.json -name polymer -seq name -label chiral:R-0.5,S-0.5
 ```
 In this command the `-from_string` flag tells the program we want to generate a polymer from string. The string consists of the name followed by ':' then the number of monomers, and the degree of branching which is 1 for a linear polymer. The last field of the string contains the residue names and probabilities for that residue in the polymer. For generating atactic PMMA and PMA of 100 repeat units the commands are:
 ```
-gen_seq -from_string <A:100:1:PMA-1.0> -o PMA.json -name PMA -seq A -label chiral:R-0.5,S-0.5
+polyply gen_seq -from_string <A:100:1:PMA-1.0> -o PMA.json -name PMA -seq A -label chiral:R-0.5,S-0.5
 ```
 ```
-gen_seq -from_string <A:100:1:PMMA-1.0> -o PMMA.json -name PMMA -seq A -label chiral:R-0.5,S-0.5
+polyply gen_seq -from_string <A:100:1:PMMA-1.0> -o PMMA.json -name PMMA -seq A -label chiral:R-0.5,S-0.5
 ```
 The .json files contain the graph information for atactic PMA and PMMA with labels indicating the chirality for each residue. Note running the command multiple times will generate different chirality distribution each time. For a single residue we just used 'resname-1.0', but for having more than one residue the syntax is 'resnameA-probA,resnameB-probB'. So to generate the sequence for a statistical copolymer, we simply have to adjust the string describing our A block and run the following command:
 ```
 gen_seq -from_string <A:100:1:PMA-0.5,PMMA-0.5> -o PMMA_co_PMA.json -name PMMA_co_PMA -seq A -label chiral:R-0.5,S-0.5
 ```
-
-## 2b - How does polyply deal with chirality in structure generation
-Polyply does not specifically take care to create residues with the appropriate chirality. Instead the chirality should be enforced by including an appropriate improper dihedral. That dihedral angle only has to be present for the energy minimization step to push the appropriate conformation unless the force-field defines such an dihedral angle by default. For example, in GROMOS PMA the chiral hydrogen is missing. Thus within GROMOS an improper dihedral angle is utilized by default to set the chirality. In contrast for PMMA that is not the case, because the methyl group is represented explicitly. In this case we have implemented such a dihedral angle in the library and it is switched on by setting the 'eq_polyply' define statement in the mdp file. Note that the user must use this setting at least in the energy minimization to ensure the expected chirality.  
 
 ## 3 - Generating an itp file
 Next we need to generate an itp file for the polymers that we want to study. Polyply is shipped with a range of polymer input files collected in libraries, which can be used to generate itp files for polymers. Note that you can also implement your own polymer definition. To do so check out the tutorial on generating your own polymer library. If you have any trouble always feel free to raise an issue. To inspect which libraries are available within polyply run: 
