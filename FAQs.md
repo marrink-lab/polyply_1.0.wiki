@@ -22,3 +22,7 @@ A: We recommend installing polyply in a virtual environment (). In that case sim
 
 Q: How do I install the development version?<br/>
 A: To install the development version use: pip install git+https://github.com/marrink-lab/polyply_1.0.git#polyply_1.0
+
+
+Q: How does polyply deal with chirality in structure generation?
+A: Polyply does not specifically take care to create residues with the appropriate chirality. Instead the chirality should be enforced by including an appropriate improper dihedral. That dihedral angle only has to be present for the energy minimization step to push the appropriate conformation unless the force-field defines such an dihedral angle by default. For example, in GROMOS PMA the chiral hydrogen is missing. Thus within GROMOS an improper dihedral angle is utilized by default to set the chirality. In contrast for PMMA that is not the case, because the methyl group is represented explicitly. In this case we have implemented such a dihedral angle in the library and it is switched on by setting the 'eq_polyply' define statement in the mdp file. Note that the user must use this setting at least in the energy minimization to ensure the expected chirality.  
