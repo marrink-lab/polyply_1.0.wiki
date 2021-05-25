@@ -1,4 +1,4 @@
-Production versions of Polyply are distributed via PyPi, and development versions can be installed from GitHub directly. Installation with Conda is possible as well, although not extensively tested. We recommend installing polyply in a virtual environment to prevent unexpected updates of dependencies or clashes with existing ones. 
+Production versions of polyply are distributed via PyPi, and development versions can be installed from GitHub directly. Installation with Conda is possible as well, although not extensively tested. We recommend installing polyply in a virtual environment to prevent unexpected updates of dependencies or clashes with existing ones. 
 
 ## Prerequisite and Dependencies
 Polyply requires python version 3.6 or greater, and depends on the following libraries, with version as indicated:
