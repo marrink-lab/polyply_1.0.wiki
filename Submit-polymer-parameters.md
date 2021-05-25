@@ -1,0 +1,6 @@
+### Workflow
+We accept submissions of Martini polymer parameters to be distributed via the polyply library. Anyone can submit parameters. To do so simply open an [issue](https://github.com/marrink-lab/polyply_1.0/issues), and tag it with the parameter submission flag. In the issue briefly describe your polymer model, and if it has been published previously. Subsequently, we will either help you to write the relevant input files or do it for you. More information on writing input files for the library can be found [here](https://github.com/marrink-lab/polyply_1.0/wiki/Tutorial:-writing-.ff-input-files). Submission are subject to our quality policy. See below:
+
+### Disclaimer
+We will briefly assess the models quality. Submitted model parameters should have been verified either against experimental data or atomistic simulation data. We retain the right to either request more validation or refuse distribution, if the model is unverified, and/or violates the Martini model guidelines in an obvious manner. Submission of models to the library does not grant automatic participation in any further publications relating to polyply and/or martini polymer development. Becoming an author in upcoming academic publications will be decided on a by case basis. 
+ 
