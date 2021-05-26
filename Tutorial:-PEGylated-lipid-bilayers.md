@@ -39,7 +39,7 @@ The mushroom state is characterized by an unrestricted chain tethered to the lip
 ```
 polyply gen_coords -p system.top -o struct.gro -res PEO OHter -c bilayer_only.gro -name test -box 8.0 8.0 20.0 -split POPC:HEAD-NH3:TAIL-PO4,GL1,GL2,C1A,D2A,C3A,C4A,C1B,C2B,C3B,C4B
 ```
-To generate the structure we always need to specify the starting lipid bilayer file (`-c start.pdb`), the residues that need to be built (`-res PEO OHter`) and the box (`-box 8.0 8.0 20`). In addition we choose to split the residue POPC into two separate residues describing the lipid head-group and the lipid tail region. Run `polyply gen_coords -h` to get more information on the splitting syntax. Splitting the residues is needed, because polyply generates a super-coarse grained 1 bead per residue model. However, PEO is attached to the head group and we want to start "growing" the chain from there. You will have to adopt the names depending on the lipid types which you use. However, the head group always contains an NH3 and PO4 bead. Finally you can add water to the system with your most favorite tool for solvation or skip ahead to use polyply. 
+To generate the structure we always need to specify the starting lipid bilayer file (`-c bilayer_only.gro`), the residues that need to be built (`-res PEO OHter`) and the box (`-box 8.0 8.0 20`). In addition we choose to split the residue POPC into two separate residues describing the lipid head-group and the lipid tail region. Run `polyply gen_coords -h` to get more information on the splitting syntax. Splitting the residues is needed, because polyply generates a super-coarse grained 1 bead per residue model. However, PEO is attached to the head group and we want to start "growing" the chain from there. You will have to adopt the names depending on the lipid types which you use. However, the head group always contains an NH3 and PO4 bead. Finally you can add water to the system with your most favorite tool for solvation or skip ahead to use polyply. 
 
 ### 3.2 - Coordinates for the brush regime
 In the brush regime the grafting density is higher the chains tend to be more elongated and more tightly packed. When we generate the initial structure we need to take those factors into account. This can be done very easily by creating a build file, which can be used to specify more complex building options. First we need to increase the grafting density. To do so change the number of PEL molecules in the topology file to 25 for each leaflet. Next create a build file, which looks as follows:
@@ -76,7 +76,7 @@ W  1  2   out               4.0 4.0 10.  4.1 4.1 1.5
 ``` 
 Now we invoke the rectangle directive, which looks very similar to the the previous directive. However, in this case the syntax is: `<resname> <starting resid> <last resid> <in or out> <x> <y> <z> <a> <b> <c>`, where we specify a point and three distances along (a,b,c) from a central point to the faces of a rectangle. Together with the keyword `out` it means all water molecules need to be outside a rectangle defined by this syntax. Having edited all files run the following command:
 ```
-polyply gen_coords -p system.top -o struct.gro -res PEO OHter -c start.pdb -name test -box 8.0 8.0 20.0 -split POPC:HEAD-NH3:TAIL-PO4,GL1,GL2,C1A,D2A,C3A,C4A,C1B,C2B,C3B,C4B -b build_file.bld
+polyply gen_coords -p system.top -o struct.gro -res PEO OHter -c bilayer_only.gro -name test -box 8.0 8.0 20.0 -split POPC:HEAD-NH3:TAIL-PO4,GL1,GL2,C1A,D2A,C3A,C4A,C1B,C2B,C3B,C4B -b build_file.bld
 ```
 After energy minimization, your system is ready to go. 
 
