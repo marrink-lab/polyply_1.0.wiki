@@ -4,13 +4,13 @@ With polyply it becomes easy to combine your polymer with any existing bio-molec
 ## 2 - Generating an itp file 
 First we need to generate an itp file for the PEGylated lipid we want to study. To do so we have to [download](http://cgmartini.nl/index.php/force-field-parameters/lipids) the lipid itp file from the Martini database. Note not all lipid types are currently supported. Once we have the lipid itp file we simply invoke the itp file generation tool (polyply gen_itp) as follows:
 ```
-polyply gen_itp -f <lipid>.itp -lib martini2_polymers -o pegylated_lipid.itp -name PEL -seq <lipid-name>:1 PEO:<number of monomers>
+polyply gen_params -f <lipid>.itp -lib martini2 -o pegylated_lipid.itp -name PEL -seq <lipid-name>:1 PEO:<number of monomers>
 ```
 For this command we have to provide the lipid itp file using the `-f` flag (i.e. `-f <lipid>.itp`) Next we have to tell polyply we want to use the library of Martini polymers using `-lib martini2_polymers`. Note in place of "martini2_polymers" other martini force-fields can also be used. Besides the name of the output file provided with `-o` and the name of the molecule set by `-name`, we also need to define the macro molecule sequence. In this case we want one lipid molecule (i.e. `<lipid-name>:1`) to be connected to several monomers of PEO (i.e. `PEO:<number of monomers>`). The lipid-name is the molecule name specified in the lipid itp file. 
 
 Let us generate a specific example namely PEGylated POPC with 50 residues of PEG terminated with an OH group. We will use this lipid as an example in the rest of the tutorial. To generate the itp file first download [POPC](http://cgmartini.nl/images/parameters/lipids/PC/POPC/martini_v2.0_POPC_02.itp) then run the following command:
 ```
-polyply gen_itp -f POPC.itp -lib martini2_polymers -o PEL.itp -name PEL -seq POPC:1 PEO:50 OHter:1
+polyply gen_params -f POPC.itp -lib martini2 -o PEL.itp -name PEL -seq POPC:1 PEO:50 OHter:1
 ```
 ## 3 - Generating starting coordinates
 Now that we have the itp-file, we will learn how to generate the starting coordinates. This is done in two steps: (1) First use [insane](http://cgmartini.nl/index.php/tools2/proteins-and-bilayers) or [TS2CG](https://github.com/marrink-lab/TS2CG) to generate a lipid bilayer of your choice. Don't add water or ions yet! (2) Subsequently use the polyply coordinate generation tool to add the polymer. For the sake of this Tutorial we generate a lipid bilayer of 100 POPC lipids in each leaflet. If you are using insane this can be done by running the following command:
