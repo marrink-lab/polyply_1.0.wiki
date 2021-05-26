@@ -8,15 +8,15 @@ polyply -list-lib
 ```
 You should see that a library for martini2 polymers is implemented. Next you can check that the building block you require is present in the library by running:
 ```
-polyply -list-blocks martini2_polymers
+polyply -list-blocks martini2
 ```
-To check any other library simply replace `martini2_polymers` by the library name. Running the command tells us that there are parameters for both PS and PEO present. Note that there is not always links to combine different polymers with each other. Next we want to invoke the `gen_itp` sub-program to generate an itp file. For a single polymer the command has the following basic structure. Run `polyply gen_itp -h` for more options.
+To check any other library simply replace `martini2` by the library name. Running the command tells us that there are parameters for both PS and PEO present. Note that there is not always links to combine different polymers with each other. Next we want to invoke the `gen_itp` sub-program to generate an itp file. For a single polymer the command has the following basic structure. Run `polyply gen_itp -h` for more options.
 ```
-polyply gen_itp -lib <library_name> -o <filename>.itp -name <name of polymer> -seq [<monomer-name>:<number of monomers>, ...]
+polyply gen_params -lib <library_name> -o <filename>.itp -name <name of polymer> -seq [<monomer-name>:<number of monomers>, ...]
 ```
 To generate PEO of length 200 we simply need to provide the library name using `-lib`, a name for the itp file using `-o`, a name using `-name` and the sequence of the polymer using `-seq`. In this case the sequence is just 200 residues of PEO (i.e. `-seq PEO:200`). The full command would be:
 ```
-polyply gen_itp -lib martini2_polymers -o PEO200.itp -name PEO -seq PEO:200
+polyply gen_params -lib martini2_polymers -o PEO200.itp -name PEO -seq PEO:200
 ```
 This generates the required itp file. To do the same for PS simply change PEO to PS. If you need more complex polymer-sequences check out the advanced polymer tutorial. 
 ## 3 - Generating starting coordinates
