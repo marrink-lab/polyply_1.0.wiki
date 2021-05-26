@@ -27,17 +27,17 @@ polyply -list-lib
 ```
 You should see that a library for 2016H66 polymers is implemented. Next we want to invoke the `gen_itp` sub-program to generate an itp file. For a single polymer the command has the following basic structure. Run `polyply gen_itp -h` for more options.
 ```
-polyply gen_itp -lib <library_name> -o <filename>.itp -name <name of polymer> -seqf <graph-file>.json
+polyply gen_params -lib <library_name> -o <filename>.itp -name <name of polymer> -seqf <graph-file>.json
 ```
 To generate the itp files for PMA, PMMA, and the copolymer we simply run:
 ```
-polyply gen_itp -lib 2016H66 -o PMA.itp -name PMA -seqf PMA.json
+polyply gen_params -lib 2016H66 -o PMA.itp -name PMA -seqf PMA.json
 ```
 ```
-polyply gen_itp -lib 2016H66 -o PMMA.itp -name PMMA -seqf PMMA.json
+polyply gen_params -lib 2016H66 -o PMMA.itp -name PMMA -seqf PMMA.json
 ```
 ```
-polyply gen_itp -lib 2016H66 -o PMA_co_PMMA.itp -name PMA_co_PMMA -seqf PMMA_co_PMA.json
+polyply gen_params -lib 2016H66 -o PMA_co_PMMA.itp -name PMA_co_PMMA -seqf PMMA_co_PMA.json
 ```
 This generates all required itp files.
 
