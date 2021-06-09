@@ -1,9 +1,10 @@
-Under Construction
-
 Here is a list of frequently asked questions. If you cannot find your question here, simply raise an issue for further help. If you can find your issue here but cannot resolve it using the answers raise an issue with the tag FAQ. 
 
 Q: Why is my structure generation slow?<br/>
 A: It could be that the target density is too high for efficient packing or the random-walk gets trapped. Try decreasing the density or increasing the maximum force (-mf).
+
+Q: Why does my structure generation crash with a KeyError?<br/>
+A: This happens most likeley in one of two scenarios: 1) You have specified an atomtype in your itp, which is not defined in the topology itp file. The program crashes at the template generation stage. 2) Your residue names are not unique. In this case the program crashes during the backmapping. All residue names have to be unique. 
 
 Q: Why do I get infinities in the energy minimization?<br/>
 A: This means that after backmapping to target resolution two beads/atoms are overlapping. To resolve this problem try to create a system at lower target density, or reduce the maximum force allowed in the random walk (i.e. set a lower value using -mf), or try to minimize using thermodynamic integration.
