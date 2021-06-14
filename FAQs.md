@@ -6,6 +6,17 @@ A: It could be that the target density is too high for efficient packing or the 
 Q: Why does my structure generation crash with a KeyError?<br/>
 A: This happens most likeley in one of two scenarios: 1) You have specified an atomtype in your itp, which is not defined in the topology itp file. The program crashes at the template generation stage. 2) Your residue names are not unique. In this case the program crashes during the backmapping. All residue names have to be unique. 
 
+Q: Why does polyply gen_itp fail give the warning "Your molecule consist of disconnected parts"?<br/>
+A: This means that you have parts in your molecule that are not connected by bonds, angles, dihedrals or imporper dihedrals. Typically this means that your links do not apply (see below). But it can also happen when for example you have a virtual site, which is not connected to other atoms by bonds, angles and so on. In this case to avoid the warning you need to add an new directive called [edges], where you specify pairs of atom names of the virtual-site and it's constructing atoms. For example for atoms A,B,C and virtual-site D. 
+```
+[ virtual_sitesn ]
+D A B C -- 1
+[ edges ]
+A D
+B D 
+C D
+```
+
 Q: Why do I get infinities in the energy minimization?<br/>
 A: This means that after backmapping to target resolution two beads/atoms are overlapping. To resolve this problem try to create a system at lower target density, or reduce the maximum force allowed in the random walk (i.e. set a lower value using -mf), or try to minimize using thermodynamic integration.
 
