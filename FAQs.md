@@ -17,6 +17,9 @@ B D
 C D
 ```
 
+Q: Why is the function type of my virtual-site not preserved? When I write the virtual-sites like in the itp file my function number changes.
+A: In the ff-format the virtual-sites follow a special syntax that is different from the itp-file syntax. In the ff-format the first atom is the virtual-site, followed by the constructing atoms followed by a double dash ('--') and the function type. See previous question. 
+
 Q: Why do I get infinities in the energy minimization?<br/>
 A: This means that after backmapping to target resolution two beads/atoms are overlapping. To resolve this problem try to create a system at lower target density, or reduce the maximum force allowed in the random walk (i.e. set a lower value using -mf), or try to minimize using thermodynamic integration.
 
