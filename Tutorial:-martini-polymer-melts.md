@@ -41,7 +41,7 @@ In order to generate coordinates you have two options for setting the system siz
 ```
 polyply gen_coords -p system.top -o melt.gro -name PEO -dens 1000
 ``` 
-This should take about 3 minuets on a single CPU provided you installed numba. Once you have generated your melt you fill need to first run an energy minimization, followed by a short NpT equilibriation. 
+This should take less than 60 seconds on a single CPU provided you installed numba. Once you have generated your melt you will need to first run an energy minimization, followed by a short NpT equilibriation. 
 
 ## 4 - Generating starting coordinates for a mixed PEO PS blend
 In order to generate the polymer blend you simply have to generate an itp file for PS as well. Subsequently simply add it to your your topology file and run the command above again. This will generate the polymer blend. Edit the topology file to include PS: 
@@ -62,3 +62,7 @@ Now run the coordinate generation again:
 ```
 polyply gen_coords -p system.top -o blend.gro -name PEO_PS_blend -dens 1000
 ``` 
+
+## 5 - Useful Notes
+- run energy minimizations with the -DFLEXIBLE option to use flexible bonds
+- run equilibriations with Berendsen barostat to relax to target volume
