@@ -2,7 +2,7 @@
 With polyply it becomes easy to combine your polymer with any existing bio-molecules. One such use case is the creation of PEGylated lipid bilayers. PEGylated lipids are lipids to which PEG is covalently attached. Depending on the grafting density (i.e. concentration of those lipids in the bilayer) the chain dimensions fall into one of two regimes. In the low concentration regime, known as “mushroom regime”, the chains are well-separated, interact minimally, and therefore move freely within a space approximating a half-sphere.[1] In contrast, in the high grafting density regime (“brush regime”), the polymer chains are close in space and repel each other. This repulsion leads to more extended chain dimensions than in the mushroom regime. More information about PEGylated lipid bilayers can be found here [2,3]. In this tutorial we learn how to create PEGylated bilayers in the two regimes using the Martini force-field. 
 
 ## 2 - Generating an itp file 
-First we need to generate an itp file for the PEGylated lipid we want to study. To do so we have to [download](http://cgmartini.nl/index.php/martini-3-0) the Martini 3 force-field files, which also contain the lipid definitions (martini3000/martini_v3.0.0_phospholipids_v1.itp). Note that connecting PEG to lipids is currently only supported for 5 lipids (DPPE, DOPC, POPC, DPPC, DOPE). Once we have the parameter files we simply invoke the itp file generation tool (polyply gen_itp) as follows:
+First we need to generate an itp file for the PEGylated lipid we want to study. To do so we have to [download](http://cgmartini.nl/index.php/martini-3-0) the Martini 3 [4] force-field files, which also contain the lipid definitions (martini3000/martini_v3.0.0_phospholipids_v1.itp). Note that connecting PEG to lipids is currently only supported for 5 lipids (DPPE, DOPC, POPC, DPPC, DOPE). Once we have the parameter files we simply invoke the itp file generation tool (polyply gen_itp) as follows:
 ```
 polyply gen_params -f martini_v3.0.0_phospholipids_v1.itp -lib martini3 -o pegylated_lipid.itp -name PEL -seq <lipid-name>:1 PEO:<number of monomers>
 ```
@@ -15,7 +15,7 @@ polyply gen_params -f martini_v3.0.0_phospholipids_v1.itp -lib martini3 -o PEL.i
 ## 3 - Generating starting coordinates
 Now that we have the itp-file, we will learn how to generate the starting coordinates. This is done in two steps: (1) First use [insane](http://cgmartini.nl/index.php/tools2/proteins-and-bilayers) or [TS2CG](https://github.com/marrink-lab/TS2CG) to generate a lipid bilayer of your choice. Don't add water or ions yet! (2) Subsequently use the polyply coordinate generation tool to add the polymer. For the sake of this Tutorial we generate a lipid bilayer of 100 POPC lipids in each leaflet. If you are using insane this can be done by running the following command:
 ```
-python2 insane.py -l POPC:95 POPE:5 -o bilayer.gro -dz 15.0 -x 8.0 -y 8.0
+python2 insane.py -l POPC:95 -l POPE:5 -o bilayer.gro -dz 15.0 -x 8.0 -y 8.0
 ```
 Now that we have the bilayer let's begin by generating coordinates for the mushroom state. 
 ### 3.1 - Coordinates for the mushroom state
@@ -41,12 +41,12 @@ The mushroom state is characterized by an unrestricted chain tethered to the lip
 ```
 polyply gen_coords -p system.top -o struct.gro -res PEO OHter -c bilayer.gro -name test -box 8.0 8.0 20.0 -split POPE:HEAD-NH3:TAIL-PO4,GL1,GL2,C1A,D2A,C3A,C4A,C1B,C2B,C3B,C4B
 ```
-To generate the structure we always need to specify the initial coordinates of the lipid bilayer (i.e.`-c bilayer_only.gro`), the residues that need to be built (`-res PEO OHter`) and the box (`-box 8.0 8.0 20`). In addition we choose to split the residue POPC into two separate residues describing the lipid head-group and the lipid tail region. Run `polyply gen_coords -h` to get more information on the splitting syntax. Splitting the residues is needed, because polyply generates a super-coarse grained 1 bead per residue model. However, PEO is attached to the head group and we want to start "growing" the chain from there. More information can be found in the (publication)[https://arxiv.org/abs/2105.05890] When you change the lipid type (i.e. DPPC) you might have to adopt the names. However, the head group always contains an NH3 and PO4 bead. Finally you can add water to the system with your most favorite tool for solvation or skip ahead to use polyply. 
+To generate the structure we always need to specify the initial coordinates of the lipid bilayer (i.e.`-c bilayer_only.gro`), the residues that need to be built (`-res PEO OHter`) and the box (`-box 8.0 8.0 20`). In addition we choose to split the residue POPE into two separate residues describing the lipid head-group and the lipid tail region. Run `polyply gen_coords -h` to get more information on the splitting syntax. Splitting the residues is needed, because polyply generates a super-coarse grained 1 bead per residue model. However, PEO is attached to the head group and we want to start "growing" the chain from there. More information can be found in the (publication)[https://arxiv.org/abs/2105.05890] When you change the lipid type you might have to adopt the names. However, the head group always contains an NH3 and PO4 bead. Finally you can add water to the system with your most favorite tool for solvation or skip ahead to use polyply. 
 
 ### 3.2 - Coordinates for the brush regime
 In the brush regime the grafting density is higher the chains tend to be more elongated and more tightly packed. When we generate the initial structure we need to take those factors into account. This can be done very easily by creating a build file, which can be used to specify more complex building options. First we need to increase the grafting density. First we generate a new lipid bilayer:
 ```
-python2 insane.py -l POPC:75 POPE:25 -o bilayer_brush.gro -dz 33.0 -x 8.0 -y 8.0
+python2 insane.py -l POPC:75 -l POPE:25 -o bilayer_brush.gro -dz 33.0 -x 8.0 -y 8.0
 ```
 Then we change the number of PEL molecules in the topology file to 25 for each leaflet. Your topology file should look like this now:
 ```
@@ -120,6 +120,4 @@ After energy minimization, your system is ready to go. Note that PEGylated lipid
 
 [3] Lee, H. and Pastor, R.W., 2011. Coarse-grained model for PEGylated lipids: effect of PEGylation on the size and shape of self-assembled structures. The Journal of Physical Chemistry B, 115(24), pp.7830-7837.
 
-[4] 
-
-[5]
+[4] Souza, P.C., Alessandri, R., Barnoud, J., Thallmair, S., Faustino, I., Grünewald, F., Patmanidis, I., Abdizadeh, H., Bruininks, B.M., Wassenaar, T.A. and Kroon, P.C., 2021. Martini 3: a general purpose force field for coarse-grained molecular dynamics. Nature methods, 18(4), pp.382-388.
