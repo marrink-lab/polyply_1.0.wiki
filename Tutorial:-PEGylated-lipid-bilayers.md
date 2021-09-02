@@ -2,7 +2,7 @@
 With polyply it becomes easy to combine your polymer with any existing bio-molecules. One such use case is the creation of PEGylated lipid bilayers. PEGylated lipids are lipids to which PEG is covalently attached. Depending on the grafting density (i.e. concentration of those lipids in the bilayer) the chain dimensions fall into one of two regimes. In the low concentration regime, known as “mushroom regime”, the chains are well-separated, interact minimally, and therefore move freely within a space approximating a half-sphere.[1] In contrast, in the high grafting density regime (“brush regime”), the polymer chains are close in space and repel each other. This repulsion leads to more extended chain dimensions than in the mushroom regime. More information about PEGylated lipid bilayers can be found here [2,3]. In this tutorial we learn how to create PEGylated bilayers in the two regimes using the Martini force-field. 
 
 ## 2 - Generating an itp file 
-First we need to generate an itp file for the PEGylated lipid we want to study. To do so we have to [download](http://cgmartini.nl/index.php/martini-3-0) the Martini 3 [4] force-field files, which also contain the lipid definitions (martini3000/martini_v3.0.0_phospholipids_v1.itp). Note that connecting PEG to lipids is currently only supported for 5 lipids (DPPE, DOPC, POPC, DPPC, DOPE). Once we have the parameter files we simply invoke the itp file generation tool (polyply gen_itp) as follows:
+First we need to generate an itp file for the PEGylated lipid we want to study. To do so we have to [download](http://cgmartini.nl/index.php/martini-3-0) the Martini 3 [4] force-field files, which also contain the lipid definitions (martini3000/martini_v3.0.0_phospholipids_v1.itp). Note that connecting PEG to lipids is currently only supported for 3 lipids (DPPE, POPE, DOPE). Once we have the parameter files we simply invoke the itp file generation tool (polyply gen_itp) as follows:
 ```
 polyply gen_params -f martini_v3.0.0_phospholipids_v1.itp -lib martini3 -o pegylated_lipid.itp -name PEL -seq <lipid-name>:1 PEO:<number of monomers>
 ```
@@ -106,7 +106,7 @@ polyply gen_coords -p system.top -o struct.gro -res PEO OHter -c bilayer_brush.g
 After energy minimization, your system is ready to go. Note that PEGylated lipids are charged, so you need to add ions. It is possible to add ions with polyply but note that in the Martini3 itp files you need to give all ions different residue names before. 
 
 ## 4 - Useful Notes
-- implemented lipids DPPE, DOPC, POPC, DPPC, DOPE, POPE
+- implemented lipids DPPE, POPE, DOPE
 - if you'd like another PEGylated lipid please raise an issue and we'll help you asap 
 - currently only flat bilayers are supported
 - always run an energy minimization before running an NpT relaxation 
