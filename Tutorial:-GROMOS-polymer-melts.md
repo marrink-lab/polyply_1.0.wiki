@@ -42,7 +42,7 @@ polyply gen_params -lib 2016H66 -o PMA_co_PMMA.itp -name PMA_co_PMMA -seqf PMMA_
 This generates all required itp files.
 
 ## 3 - Generating starting coordinates
-To generate starting coordinates all you need is the target topology file. First we need the interaction parameters. Those you can download [here](). Next write the topology file. Here we generate a melt of 200 polymers of all three species. In this case the topology file looks as follows:
+To generate starting coordinates all you need is the target topology file. First we need the interaction parameters. Those you can download [here](https://github.com/marrink-lab/polyply_regression_tests/tree/main/polyply_regression_tests/data/force_fields/2016H66.ff). Next write the topology file. Here we generate a melt of 200 polymers of all three species. In this case the topology file looks as follows:
 ```
 #include "gromos2016H66/forcefield.itp"
 #include "PMA.itp"
