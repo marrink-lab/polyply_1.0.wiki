@@ -112,6 +112,7 @@ After energy minimization, your system is ready to go. Note that PEGylated lipid
 - always run an energy minimization before running an NpT relaxation 
 - to see other libraries implemented run `polyply list-libs`
 - this tutorial was affected by issue #93; please use the master branch when running the tutorial
+- currently the Martini3 PEG interacts too strongly with the bilayer. To get better behavior change the water SN3r interactions to 3.6. Otherwise the Martini2 PEG parameters reproduce experimental trends in the bilayer PEG interactions better. 
 
 ## 5 - References
 [1] Grunewald, F., Rossi, G., de Vries, A.H., Marrink, S.J. and Monticelli, L., 2018. Transferable MARTINI model of poly (ethylene oxide). The Journal of Physical Chemistry B, 122(29), pp.7436-7449.
