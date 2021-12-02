@@ -107,7 +107,7 @@ After energy minimization, your system is ready to go. Note that PEGylated lipid
 
 ## 4 - Useful Notes
 - implemented lipids DPPE, POPE, DOPE
-- if you'd like another PEGylated lipid please raise an issue and we'll help you asap 
+- if you'd like another PEGylated lipid please raise an issue and we'll help you asap. But also make sure to give issue [#167](https://github.com/marrink-lab/polyply_1.0/issues/167) a quick look.
 - currently only flat bilayers are supported
 - always run an energy minimization before running an NpT relaxation 
 - to see other libraries implemented run `polyply list-libs`
