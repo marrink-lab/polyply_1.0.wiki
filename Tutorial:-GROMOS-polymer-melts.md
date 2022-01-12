@@ -1,5 +1,5 @@
 ## 1 - Introduction
-Polyply facilitates the generation of polymer melts. This tutorial illustrates how to setup an atomistic melt for different homo-polymers and a statistical copolymer and how to deal with tacticity. In this tutorial we will consider poly(methyl acrylate) (PMA) and poly(methyl methacrylate) (PMMA) using the GROMOS 2016H66 force-field[1]. 
+Polyply facilitates the generation of polymer melts. This tutorial illustrates how to setup an atomistic melt for different homo-polymers and a statistical copolymer and how to deal with tacticity. In this tutorial we will consider poly(methyl acrylate) (PMA) and poly(methyl methacrylate) (PMMA) using the GROMOS 2016H66 force-field[1]. Please be aware that this tutorial is brand new. If you find any mistakes, unclear sections or erroneous behaviour please report it as an issue. Only with your feedback we are able to improve the tutorials and make them more helpful for everyone. 
 
 ## 2 - Generating a residue graph with appropriate chirality/tacticity
 Both PMMA and PMA contain a chiral center in the monomeric repeat unit, which gives rise to tacticity in those polymers. Tacticity essentially describes the relative chirality of neighboring monomeric repeat units. In atactic polymers, the distribution is completely random, whereas in isotactic polymers all monomeric repeat units have the same chirality. In polyply the chirality has to be set as a node attribute in the residue graph. Internally the labels R and S are used for vinyl polymers. However, it should be noted that these are not necessarily corresponding to the IUPAC definitions of R and S. They are rather used as relative labels (i.e. two monomeric repeat units of S have the same chirality while R and S have opposite chirality). Thus a polymer of pure S or pure R would be considered isotactic, whereas a statistical distribution would be atactic. To generate the sequence for any linear polymer and add a label such as chirality to it, we use the polyply gen_seq tool as follows:
@@ -64,13 +64,13 @@ In order to generate coordinates you have two options for setting the system siz
 ```
 polyply gen_coords -p system.top -o melt.gro -name melt -dens 1100
 ``` 
-This should take about x minuets on a single CPU provided you installed numba. Once you have generated your melt you fill need to first run an energy minimization. However, make sure to set the '-Deq_polyply' flag when running an energy minimization. This will ensure that the chirality of PMMA is set correctly as explained before. After energy minimization we recommend to run a few nanoseconds with flexible bonds using a 10fs time-step in order for the system to relax further before using constraints to possibly increase the time-step to 20fs. 
+This should take at most up to a minuet on a single CPU provided you installed numba. Once you have generated your melt you will need to first run an energy minimization. However, make sure to set the '-Deq_polyply' flag when running an energy minimization and during short equilibriation. This will ensure that the chirality of PMMA is set correctly as explained before. After energy minimization we recommend to run a few nanoseconds with flexible bonds using a 10fs time-step in order for the system to relax further before using constraints to possibly increase the time-step to 20fs. 
 
-## 5 - Analyzing chirality, density, and end-to-end distance
-
-
-## 6 - Notes
+## 5 - Notes
 - the '<>' are indications of a general syntax placeholder; don't actually use them in the command
 - in order to accommodate polymer conformations that are realistic the system has to be large enough; a good way to check this is by calculating the end-to-end distance expected for all/some polymers on the back of an envelope using the formula $ EE = n * l * Cinf $
+- the GROMOS family of force-fields uses the reaction-field cut-off method; in order to simulate the polymer melts adequately the dielectric constant has to be set to a reasonable value for the bulk medium. PMMA has a dielectric constant of around 5 which we use in this example; SPC water on the other hand uses a dielectric constant of 60 and PS would be more adequately run with
 
+## 6 - References
+[1] Horta, B.A., Merz, P.T., Fuchs, P.F., Dolenc, J., Riniker, S. and Hünenberger, P.H., 2016. A GROMOS-compatible force field for small organic molecules in the condensed phase: The 2016H66 parameter set. Journal of chemical theory and computation, 12(8), pp.3825-3850.
  
