@@ -6,18 +6,18 @@ Polyply facilitates the generation of polymer melts. This tutorial illustrates h
 ## 2 - Generating a residue graph with appropriate chirality/tacticity
 Both PMMA and PMA contain a chiral center in the monomeric repeat unit, which gives rise to tacticity in those polymers. Tacticity essentially describes the relative chirality of neighboring monomeric repeat units. In atactic polymers, the distribution is completely random, whereas in isotactic polymers all monomeric repeat units have the same chirality. In polyply the chirality has to be set as a node attribute in the residue graph. Internally the labels R and S are used for vinyl polymers. However, it should be noted that these are not necessarily corresponding to the IUPAC definitions of R and S. They are rather used as relative labels (i.e. two monomeric repeat units of S have the same chirality while R and S have opposite chirality). Thus a polymer of pure S or pure R would be considered isotactic, whereas a statistical distribution would be atactic. To generate the sequence for any linear polymer and add a label such as chirality to it, we use the polyply gen_seq tool as follows:
 ```
-polyply gen_seq -from_string <name:#monomers:1:resname-1.0> -o polymer.json -name polymer -seq name -label chiral:R-0.5,S-0.5
+polyply gen_seq -from_string <name:#monomers:1:resname-1.0> -o polymer.json -name polymer -seq name -label 0:chiral:R-0.5,S-0.5
 ```
 In this command the `-from_string` flag tells the program we want to generate a polymer from string. The string consists of the name followed by ':' then the number of monomers, and the degree of branching which is 1 for a linear polymer. The last field of the string contains the residue names and probabilities for that residue in the polymer. For generating atactic PMMA and PMA of 100 repeat units the commands are:
 ```
-polyply gen_seq -from_string <A:100:1:PMA-1.0> -o PMA.json -name PMA -seq A -label chiral:R-0.5,S-0.5
+polyply gen_seq -from_string <A:100:1:PMA-1.0> -o PMA.json -name PMA -seq A -label 0:chiral:R-0.5,S-0.5
 ```
 ```
-polyply gen_seq -from_string <A:100:1:PMMA-1.0> -o PMMA.json -name PMMA -seq A -label chiral:R-0.5,S-0.5
+polyply gen_seq -from_string <A:100:1:PMMA-1.0> -o PMMA.json -name PMMA -seq A -label 0:chiral:R-0.5,S-0.5
 ```
 The .json files contain the graph information for atactic PMA and PMMA with labels indicating the chirality for each residue. Note running the command multiple times will generate different chirality distribution each time. For a single residue we just used 'resname-1.0', but for having more than one residue the syntax is 'resnameA-probA,resnameB-probB'. So to generate the sequence for a statistical copolymer, we simply have to adjust the string describing our A block and run the following command:
 ```
-gen_seq -from_string <A:100:1:PMA-0.5,PMMA-0.5> -o PMMA_co_PMA.json -name PMMA_co_PMA -seq A -label chiral:R-0.5,S-0.5
+gen_seq -from_string <A:100:1:PMA-0.5,PMMA-0.5> -o PMMA_co_PMA.json -name PMMA_co_PMA -seq A -label 0:chiral:R-0.5,S-0.5
 ```
 
 ## 3 - Generating an itp file
