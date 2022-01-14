@@ -72,6 +72,7 @@ This should take at most up to a minuet on a single CPU provided you installed n
 - the '<>' are indications of a general syntax placeholder; don't actually use them in the command
 - in order to accommodate polymer conformations that are realistic the system has to be large enough; a good way to check this is by calculating the end-to-end distance expected for all/some polymers on the back of an envelope using the formula $ EE = n * l * Cinf $
 - the GROMOS family of force-fields uses the reaction-field cut-off method; in order to simulate the polymer melts adequately the dielectric constant has to be set to a reasonable value for the bulk medium. PMMA has a dielectric constant of around 5 which we use in this example; SPC water on the other hand uses a dielectric constant of 60 and PS would be more adequately run with
+- always run a short NVT relaxation simulation before the NpT relaxation and production run
 
 ## 6 - References
 [1] Horta, B.A., Merz, P.T., Fuchs, P.F., Dolenc, J., Riniker, S. and Hünenberger, P.H., 2016. A GROMOS-compatible force field for small organic molecules in the condensed phase: The 2016H66 parameter set. Journal of chemical theory and computation, 12(8), pp.3825-3850.
