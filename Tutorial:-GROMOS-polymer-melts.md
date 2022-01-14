@@ -1,3 +1,5 @@
+THIS TUTORIAL IS UNDER CONSTRUCTION USE WITH CAUTION
+
 ## 1 - Introduction
 Polyply facilitates the generation of polymer melts. This tutorial illustrates how to setup an atomistic melt for different homo-polymers and a statistical copolymer and how to deal with tacticity. In this tutorial we will consider poly(methyl acrylate) (PMA) and poly(methyl methacrylate) (PMMA) using the GROMOS 2016H66 force-field[1]. Please be aware that this tutorial is brand new. If you find any mistakes, unclear sections or erroneous behaviour please report it as an issue. Only with your feedback we are able to improve the tutorials and make them more helpful for everyone. 
 
