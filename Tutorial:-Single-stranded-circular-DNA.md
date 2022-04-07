@@ -1,4 +1,3 @@
-!!!! under construction !!!
 # 1 - Introduction
 Polyply can be used to generate input parameters and coordinates for all sorts of polymers. When building coordinates it is also possible to fine tune some of the conformational properties. For example the persistence length captures the stiffness of a polymer. Polymers with higher persistence length are on average straighter. One such polymer with high persistence length is DNA. DNA whether it is single-stranded (ss) or double-stranded (ds) has a much higher persistence length than many of the famous synthetic polymers. For instance, ss-DNA has a persistence length that is typically 10 times higher than that of for example PEG and even about 4 times higher than PS typically considered a stiff polymer. [1,2] 
 
