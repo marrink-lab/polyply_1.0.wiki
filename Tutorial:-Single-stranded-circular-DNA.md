@@ -166,7 +166,7 @@ To verify that the structure is indeed circular you can compute the end-to-end d
 - for energy minimization use the -DFLEXIBLE flag
 - number of ions given number of water molecules: ((number of water molecules) x conc in molar) / 55.5556
 - dsDNA is currently not supported, but an extension is on the way
-- RNA force-fields are currently not supported, however, we aim to implement the Martini2 version [6] as well as the Amber, Parmbsc1 compatible version from here []. If you want to use those parameters in your projects, please open an issue and we can accelerate our efforts. 
+- RNA force-fields are currently not supported,because the 3D organization of RNA currently goes much beyond the capabilities of polyply.  
 
 # References
 [1] Sim, A.Y., Lipfert, J., Herschlag, D. and Doniach, S., 2012. Salt dependence of the radius of gyration and flexibility of single-stranded DNA in solution probed by small-angle x-ray scattering. Physical Review E, 86(2), p.021901.
