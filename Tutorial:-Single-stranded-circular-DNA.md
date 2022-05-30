@@ -19,11 +19,7 @@ In the previous command we specify the library we want to use ‘-lib parmbsc1�
 DNA residues follow the naming scheme DA, DT, DC and DG for single-stranded DNA residues and are appended with a 3 or 5 to specify the corresponding 3’/5’ end of the strand. By definition the sequence always starts with the 3’ residue and ends with the 5’ residue. Exchanging the two will result in a disconnected DNA strand and a warning being issued. Of course we can also specify more complex sequences as shown in section 5. But first we will generate some starting coordinates.
 
 # 3 - Generating starting coordinates
-Now we are in the position to generate coordinates for the ssDNA strand. To do so we first have to get the force-field parameters from [here]( https://www.gromacs.org/Downloads/User_contributions/Force_fields). Simply run:
-```
-wget https://www.gromacs.org/@api/deki/files/263/=amber14sb_parmbsc1.ff.tar.gz
-```
-Then we will have to write a topology file that contains all the system components that we need. In this case we need the DNA, water, and some ions corresponding to the salt concentration. Note that we will generate not only 1 but 5 copies of the small polyT strand. 
+Now we are in the position to generate coordinates for the ssDNA strand. To do so we first have to get the force-field parameters which are usually available [here]( https://www.gromacs.org/Downloads/User_contributions/Force_fields). However, the site is currently unavailable. To be able to continue download the parameters from our [repository copy](https://github.com/marrink-lab/polyply_regression_tests/tree/main/polyply_regression_tests/data/force_fields/amber14sb_parmbsc1.ff) Next we will have to write a topology file that contains all the system components that we need. In this case we need the DNA, water, and some ions corresponding to the salt concentration. Note that we will generate not only 1 but 5 copies of the small polyT strand. 
 ```
 #include "amber14sb_parmbsc1.ff/forcefield.itp"
 #include "amber14sb_parmbsc1.ff/ions.itp"
