@@ -4,7 +4,7 @@ To do so simply open an [issue](https://github.com/marrink-lab/polyply_1.0/issue
 In the issue, briefly describe your polymer model, and if it has been published previously. Subsequently, we will either help you 
 to write the relevant input files or do it for you. More information on writing input files for the library can be found 
 [here](https://github.com/marrink-lab/polyply_1.0/wiki/Tutorial:-writing-.ff-input-files). 
-Submission are subject to our quality policy. See below:
+Submission are subject to our quality policy. [Here](https://github.com/marrink-lab/polyply_1.0/pull/227) you can find an example of a previous submission.
 
 ### Disclaimer
 We will briefly assess the models quality. Submitted model parameters should have been verified either against experimental data 
