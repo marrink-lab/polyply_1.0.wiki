@@ -39,6 +39,16 @@ The build options are directives as well that can be listed under the '[molecule
 | distance_restraints | 3           | resid 1, resid 2, distance (nm)                                                  | resid define two different residues    |
 | rw_restriction          | 4           | resname; resid_start; resid_stop; nx (nm); ny (nm); nz (nm);  angle (deg) | n refers to normal                                        |
 
+For example, to place the first 10 polymer molecules with name `polym` and 100 residues of randomly placed PS, or PMA into a sphere of radius 4. located at a central point with coordinates `x=10.0, y=10.0, z=10.0` the directive would be:
+```
+[ molecule ]
+polym 0 10
+[ sphere ]
+PS 0 100 in 10.0 10.0 10.0 4.0
+PMA 0 100 in 10.0 10.0 10.0 4.0
+```
+Note that here because we do not want to specify every single residue along the chain we simply set the resid range from 0 to 100. Polyply will print some warnings but correctly identify the residues we want. 
+
 ### Resid Intervals
 Most directives require a residue name and a range of resids to be specified. This gives users the option to specifically target only certain residues within a molecule. Note that resids always start at counting 1 and is taken over the interval (start,stop]. Except for distance restraints and persistence length all residue specifications are only considered if the combination of molecule index, molecule name, residue name and resid all match. Otherwise they are skipped and a warning is issued. However, this allows very convenient writing of entries. For example, in a protein of 100 residues one wants to select only the ALA residues. Then using `ALA 0 100` will result in only the Alanines being selected and all other residues being skipped instead of having to single out every Alanine residue. 
 
