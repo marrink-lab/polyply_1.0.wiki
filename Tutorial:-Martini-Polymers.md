@@ -96,8 +96,35 @@ polyply gen_coords -p sol_sys.top -o sol_sys.gro -name PS_PPN -dens 970
 ``` 
 To generate the water system, just replace `PPN` with `W` and change the density to 1000 $kg/m^{3}$. Minimization and equilibration work as before.
 
-## 6 - Useful Notes
+## 6 - Polymer Liquid-Liquid Phase Separation
+Dextran and PEO form an LLPS in when solvated in water above a critical concentration. Martini can capture these phase effects. This particular system has already been [published](https://pubs.acs.org/doi/10.1021/acs.jctc.2c00757). To set up the system we first have to generate the Dextran itp file. Dextran with a number average molecular weight of 65 is hardly branched and forms an LLPS with PEO. Thus we generate linear Dextran:
+
+```
+polyply gen_params -seq DEX:65 -o dextran.itp -name DEX -lib martini3 
+```
+Subsequently, we need to build the system above the critical concentration. To speed up phase separation and keep the system size small, we will choose a rather high concentration in a small system. Note that for production the system sizes should not be too small. Write the topology file called `llps.top`: 
+```
+#include "martini_v3.0.0.itp"
+#include "martini_v3.0_solvents.itp"
+#include "dextran.itp"
+#include "PEO.itp"
+
+[ system ]
+LLPS of dextran PEO in water
+
+[ molecules ]
+DEX 18
+PEO 20
+W   13693
+```
+Next, we generate the coordinates for the mixed system as done in the other examples. Only in this case, we lower the maximum allowed force in the random-walk process by setting `-mf 5000`. It is not strictly needed but helps with avoiding the occasional overlap. 
+```
+polyply gen_coords -p llps.top -o llps.gro -name llps -dens 1000 -mf 5000
+``` 
+After energy minimization, you should see a largely mixed system of PEO and Dextran in water. To facilitate phase separation you can change the barostat settings to semi-isotropic. The phase separation takes about 500ns before it becomes visible. 
+
+## 7 - Useful Notes
 - run energy minimizations with the -DFLEXIBLE option to use flexible bonds
 - energy minimizing using GROMACS double precision can help to relax close contact configurations better
 - run equilibration with Berendsen barostat to relax to the target volume or Crescale barostat for isotropic systems
-- the solvent density in Martini is not always the same as the real density, because Martini beads have a fixed mass. Compare the solvent mass to the real molecule mass to see if the density has to be scaled. 
+- the solvent density in Martini is not always the same as the real density, because Martini beads have a fixed mass. Compare the solvent mass to the real molecule mass to see if the density has to be scaled
