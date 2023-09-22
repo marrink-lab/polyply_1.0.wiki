@@ -1,0 +1,1 @@
+[go here](https://github.com/marrink-lab/polyply_1.0/wiki/Tutorial:-Martini-Polymers)
