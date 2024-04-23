@@ -23,6 +23,8 @@ Once we have our disordered sequence, we can use the `gen_params` program of pol
 polyply gen_params -seqf WT10.fasta -name WT10 -o WT10.itp -lib martini3
 ```
 
+Which will generate a topology file containing the parameters for the input protein.
+
 ## Using IDP topologies
 
 The Martini 3 approach to IDPs uses virtual Go sites along the backbone to effectively adjust the backbone-water interaction. Using the protocol above to generate parameters automatically introduces these virtual sites (along with other improved bonded interactions). For example, the first few residues of the toplogy for the WT10 IDP discussed above now read:
