@@ -6,7 +6,7 @@ We can use the Martini 3 library in polyply to generate topologies for disordere
 
 PLEASE NOTE: This is **not** designed to generate topologies for Martini 3 proteins with folded domains. If you are not sure you are working with an IDP, check your sequence before using this tool. We advise using [Metapredict](https://metapredict.net/) for this purpose. If you have a multidomain protein, it is best to use Martinize + the go_Virt.py script prepared for the Martini 3 Go model paper (put link). If you have a significant disordered region, the go_Virt.py script can then be used to selectively apply disordered parameters to the correct regions, but please not that this has not been extensively tested, so may not be correct for your particular system.
 
-Please cite x
+Please cite the [preprint](https://doi.org/10.1101/2024.04.15.589479) that describes this work.
 
 ## Parameter generation
 
@@ -27,7 +27,7 @@ Which will generate a topology file containing the parameters for the input prot
 
 ## Using IDP topologies
 
-The Martini 3 approach to IDPs uses virtual Go sites along the backbone to effectively adjust the backbone-water interaction. Using the protocol above to generate parameters automatically introduces these virtual sites (along with other improved bonded interactions). For example, the first few residues of the toplogy for the WT10 IDP discussed above now read:
+The Martini 3 approach to IDPs uses virtual Go sites along the backbone to effectively adjust the backbone-water interaction. Using the protocol above to generate parameters automatically introduces these virtual sites (along with other improved bonded interactions). For example, the first few residues of the topology for the WT10 IDP discussed above now read:
 
 ```
 [ atoms ]
@@ -46,11 +46,41 @@ The Martini 3 approach to IDPs uses virtual Go sites along the backbone to effec
 ...
 ```
 
-where an atom called `CA` of type `VS` has been introduced into each residue. Before running a simulation you must ensure that in your main itp file:
-1. VS is defined in your `[ atomtypes ]` directive
-2. An interaction is defined between `VS` and `W` in your `[ nonbond_params ]` directive. 
+where an atom called `CA` of type `VS` has been introduced into each residue. Before using the input files generated with this method you must ensure that in your main itp file:
+1. VS is defined in your `[ atomtypes ]` directive, e.g.:
+
+```
+...
+[ atomtypes ]
+...
+TX1er 36.0 0.000 A 0.0 0.0
+W  72.0 0.000 A 0.0 0.0
+SW 54.0 0.000 A 0.0 0.0
+TW 36.0 0.000 A 0.0 0.0
+U  24.0 0.000 A 0.0 0.0
+VS 0.00 0.000 V 0.0 0.0
+
+[ nonbond_params ]
+    P6    P6  1 4.700000e-01    4.990000e+00
+    P6    P5  1 4.700000e-01    4.730000e+00
+    P6    P4  1 4.700000e-01    4.480000e+00
+...
+```
+
+2. An interaction is defined between `VS` and `W` in your `[ nonbond_params ]` directive, e.g.:
+```
+...
+ TX2er  SQ1n  1 3.660000e-01    3.528000e+00
+ TX2er  TQ1n  1 3.520000e-01    5.158000e+00
+ TX1er   Q1n  1 3.950000e-01    1.981000e+00
+ TX1er  SQ1n  1 3.780000e-01    3.098000e+00
+ TX1er  TQ1n  1 3.660000e-01    4.422000e+00
+    VS    W   1 0.4650000000    0.5000000000
+```
 
 The suggested parameters for the latter from the Go Martini 3 paper are $\sigma$ = 0.465 and $\epsilon$ = 0.5, representing an increase in the strength of the protein-water interaction of around 10%. However, if you find your IDP does not perform well with these parameters, then the value of $\epsilon$ can be readily adjusted.
+
+Once these additional parameters have been included in the input force field files, the IDP topologies can be used as with any other input files for preparing simulations with Polyply or running them with Gromacs.
 
 
 ## Polyply vs. go_Virt.py
