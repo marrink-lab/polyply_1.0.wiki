@@ -4,7 +4,7 @@
 
 We can use the Martini 3 library in polyply to generate topologies for disordered proteins from a sequence fasta file. These topologies have been adjusted from the default Martini 3 amino acid topologies to adjust protein-water interactions, and improve the bonded parameters for IDPs.
 
-PLEASE NOTE: This is **not** designed to generate topologies for Martini 3 proteins with folded domains. If you are not sure you are working with an IDP, check your sequence before using this tool. We advise using [Metapredict](https://metapredict.net/) for this purpose. If you have a multidomain protein, it is best to use Martinize + the go_Virt.py script prepared for the Martini 3 Go model paper (put link). If you have a significant disordered region, the go_Virt.py script can then be used to selectively apply disordered parameters to the correct regions, but please not that this has not been extensively tested, so may not be correct for your particular system.
+PLEASE NOTE: This is **not** designed to generate topologies for Martini 3 proteins with folded domains. If you are not sure you are working with an IDP, check your sequence before using this tool. We advise using [Metapredict](https://metapredict.net/) for this purpose. If you have a multidomain protein, it is best to use Martinize2 as described in the [Martini 3 Go model paper](https://www.biorxiv.org/content/10.1101/2024.04.15.589479v1). In any significant disordered region, Martinize2 may be used to selectively apply disordered parameters to the correct regions. For more detail on how disordered domains can be handled in Martinize2, please see the documentation.
 
 Please cite the [preprint](https://doi.org/10.1101/2024.04.15.589479) that describes this work.
 
@@ -81,15 +81,4 @@ VS 0.00 0.000 V 0.0 0.0
 The suggested parameters for the latter from the Go Martini 3 paper are $\sigma$ = 0.465 and $\epsilon$ = 0.5, representing an increase in the strength of the protein-water interaction of around 10%. However, if you find your IDP does not perform well with these parameters, then the value of $\epsilon$ can be readily adjusted.
 
 Once these additional parameters have been included in the input force field files, the IDP topologies can be used as with any other input files for preparing simulations with Polyply or running them with Gromacs.
-
-
-## Polyply vs. go_Virt.py
-
-Possibly put a longer example comparing the two methods here?
-
-
-
-
-
-
 
