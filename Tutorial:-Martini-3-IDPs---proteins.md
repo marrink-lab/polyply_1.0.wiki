@@ -2,7 +2,7 @@
 
 ## Preliminaries
 
-We can use the Martini 3 library in polyply to generate topologies for disordered proteins from a sequence fasta file. These topologies have been adjusted from the default Martini 3 amino acid topologies to adjust protein-water interactions, and improve the bonded parameters for IDPs.
+We can use the Martini 3 library in Polyply to generate topologies for disordered proteins from a sequence fasta file. These topologies have been adjusted from the default Martini 3 amino acid topologies to adjust protein-water interactions, and improve the bonded parameters for IDPs.
 
 PLEASE NOTE: This is **not** designed to generate topologies for Martini 3 proteins with folded domains. If you are not sure you are working with an IDP, check your structure and sequence before using this tool. [Metapredict](https://metapredict.net/) may be a useful tool for checking the sequence in particular. If you have a multidomain protein, it is best to use Martinize2 as described in the [Martini 3 Go model paper](https://www.biorxiv.org/content/10.1101/2024.04.15.589479v1). In any significant disordered region, Martinize2 may be used to selectively apply disordered parameters to the correct regions. For more detail on how disordered domains can be handled in Martinize2, please see the documentation.
 
@@ -10,14 +10,14 @@ Please cite the [preprint](https://doi.org/10.1101/2024.04.15.589479) that descr
 
 ## Parameter generation
 
-To begin, we need a fasta file with the IDP sequence. The fasta file must specify `PROTEIN` in the header for polyply to interpret it correctly. Here, we use the example of an artifical disordered protein, as designed by [Dzuricky et al.](http://www.nature.com/articles/s41557-020-0511-7), with 10 octapeptide repeat units. We'll call the file `WT10.fasta`
+To begin, we need a fasta file with the IDP sequence. The fasta file must specify `PROTEIN` in the header for polyply to interpret it correctly. Here, we use the example of an artificial disordered protein, as designed by [Dzuricky et al.](http://www.nature.com/articles/s41557-020-0511-7), with 10 octapeptide repeat units. We'll call the file `WT10.fasta`
 
 ```
 > WT10 PROTEIN
 SKGPGRGDSPYSGRGDSPYSGRGDSPYSGRGDSPYSGRGDSPYSGRGDSPYSGRGDSPYSGRGDSPYSGRGDSPYSGRGDSPYSGY
 ```
 
-Once we have our disordered sequence, we can use the `gen_params` program of polyply to generate the simulation input topology:
+Once we have our disordered sequence, we can use the `gen_params` program of Polyply to generate the simulation input topology:
 
 ```
 polyply gen_params -seqf WT10.fasta -name WT10 -o WT10.itp -lib martini3
@@ -81,4 +81,28 @@ VS 0.00 0.000 V 0.0 0.0
 The suggested parameters for the latter from the Go Martini 3 paper are $\sigma$ = 0.465 and $\epsilon$ = 0.5, representing an increase in the strength of the protein-water interaction of around 10%. However, if you find your IDP does not perform well with these parameters, then the value of $\epsilon$ can be readily adjusted.
 
 Once these additional parameters have been included in the input force field files, the IDP topologies can be used as with any other input files for preparing simulations with Polyply or running them with Gromacs.
+
+## Protein modifications 
+
+As of Polyply v1.X.X, `polyply gen_params` supports modifications of protein. Modification syntax is <resname><resid>:<target>. For example:
+
+`polyply gen_params -lib martini3 -seq GLY:10 -name pGLY -o pGLY.itp -mods GLY1:N-ter GLY10:C-ter`
+
+will generate the parameters for polyglycine with 10 residues, with N and C termini at neutral pH. Note that these terminal modifications are applied automatically when polyply determines that the input sequence is a protein, so the same topology would be achieved with:
+
+`polyply gen_params -lib martini3 -seq GLY:10 -name pGLY -o pGLY.itp`
+
+In addition to terminal modifications, many of the usual protein modifications available in Martinize2 are available, and may be combined however is desired. For example:
+
+`polyply gen_params -lib martini3 -seq HIS:5 -name HIS5_mods -o HIS5_mods.itp -mods HIS1:HIS-HD HIS1:NH2-ter`
+
+generates a histidine pentapeptide with a neutralised N terminal, and with the same histidine side chain mutated to be representative of neutral histidine with hydrogen on the delta carbon.
+
+
+
+
+
+
+
+
 
