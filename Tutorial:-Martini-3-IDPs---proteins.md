@@ -83,7 +83,7 @@ Once these additional parameters have been included in the input force field fil
 
 ## Protein modifications 
 
-As of Polyply v1.X.X, `polyply gen_params` supports modifications of protein. Modification syntax is <resname><resid>:<target>. For example:
+As of Polyply v1.7.0, `polyply gen_params` supports modifications of protein. Modification syntax is <resname><resid>:<target>. For example:
 
 `polyply gen_params -lib martini3 -seq GLY:10 -name pGLY -o pGLY.itp -mods GLY1:N-ter GLY10:C-ter`
 
