@@ -1,4 +1,3 @@
-# **this tutorial is under construction**
 
 ## Preliminaries
 
