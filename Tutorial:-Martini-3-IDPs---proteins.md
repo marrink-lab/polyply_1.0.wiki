@@ -3,9 +3,9 @@
 
 We can use the Martini 3 library in Polyply to generate topologies for disordered proteins from a sequence fasta file. These topologies have been adjusted from the default Martini 3 amino acid topologies to adjust protein-water interactions, and improve the bonded parameters for IDPs.
 
-PLEASE NOTE: This is **not** designed to generate topologies for Martini 3 proteins with folded domains. If you are not sure you are working with an IDP, check your structure and sequence before using this tool. [Metapredict](https://metapredict.net/) may be a useful tool for checking the sequence in particular. If you have a multidomain protein, it is best to use Martinize2 as described in the [Martini 3 Go model paper](https://www.biorxiv.org/content/10.1101/2024.04.15.589479v1). In any significant disordered region, Martinize2 may be used to selectively apply disordered parameters to the correct regions. For more detail on how disordered domains can be handled in Martinize2, please see the documentation.
+PLEASE NOTE: This is **not** designed to generate topologies for Martini 3 proteins with folded domains. If you are not sure you are working with an IDP, check your structure and sequence before using this tool. [Metapredict](https://metapredict.net/) may be a useful tool for checking the sequence in particular. If you have a multidomain protein, it is best to use Martinize2 as described in the [Martini 3 Go model paper](https://www.nature.com/articles/s41467-025-58719-0). In any significant disordered region, Martinize2 may be used to selectively apply disordered parameters to the correct regions. For more detail on how disordered domains can be handled in Martinize2, please see the [documentation](https://vermouth-martinize.readthedocs.io/en/latest/tutorials/water_biasing.html).
 
-Please cite the [preprint](https://doi.org/10.1101/2024.04.15.589479) that describes this work.
+Please cite the [preprint](https://www.nature.com/articles/s41467-025-58719-0) that describes this work.
 
 ## Parameter generation
 
@@ -16,7 +16,7 @@ To begin, we need a fasta file with the IDP sequence. The fasta file must specif
 SKGPGRGDSPYSGRGDSPYSGRGDSPYSGRGDSPYSGRGDSPYSGRGDSPYSGRGDSPYSGRGDSPYSGRGDSPYSGRGDSPYSGY
 ```
 
-Once we have our disordered sequence, we can use the `gen_params` program of Polyply to generate the simulation input topology:
+Once we have our disordered sequence, we can use the `gen_params` program of Polyply to generate the simulation input topology. Polyply has two force fields available with which to model IDPs: Martini3-IDP and GōMartini with water biasing. The two force fields are specified by `-lib martini3` and `-lib martini3-go` respectively. We will cover both methods here.
 
 ```
 polyply gen_params -seqf WT10.fasta -name WT10 -o WT10.itp -lib martini3
@@ -24,9 +24,9 @@ polyply gen_params -seqf WT10.fasta -name WT10 -o WT10.itp -lib martini3
 
 Which will generate a topology file containing the parameters for the input protein.
 
-## Using IDP topologies
+### Using water biasing
 
-The Martini 3 approach to IDPs uses virtual Go sites along the backbone to effectively adjust the backbone-water interaction. Using the protocol above to generate parameters automatically introduces these virtual sites (along with other improved bonded interactions). For example, the first few residues of the topology for the WT10 IDP discussed above now read:
+The GōMartini 3 approach to IDPs uses virtual Go sites along the backbone to effectively adjust the backbone-water interaction. Using the protocol above to generate parameters automatically introduces these virtual sites (along with other improved bonded interactions). For example, the first few residues of the topology for the WT10 IDP discussed above now read:
 
 ```
 [ atoms ]
@@ -45,7 +45,7 @@ The Martini 3 approach to IDPs uses virtual Go sites along the backbone to effec
 ...
 ```
 
-where an atom called `CA` of type `VS` has been introduced into each residue. Before using the input files generated with this method you must ensure that in your main itp file:
+where an atom called `CA` of type `VS` has been introduced into each residue. Before using the input files generated with this method you must ensure that in your force field definition (i.e. martini_v3.0.0.itp) file:
 1. VS is defined in your `[ atomtypes ]` directive, e.g.:
 
 ```
