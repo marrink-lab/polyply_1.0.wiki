@@ -81,6 +81,46 @@ The suggested parameters for the latter from the Go Martini 3 paper are $\sigma$
 
 Once these additional parameters have been included in the input force field files, the IDP topologies can be used as with any other input files for preparing simulations with Polyply or running them with Gromacs.
 
+## Coordinate generation
+
+Coordinates for (ensembles of) IDPs can be generated using `gen_coords` program of Polyply, as described in the [wiki page](https://github.com/marrink-lab/polyply_1.0/wiki/Quick-Start). One common use of Polyply is to set up pre-phase separated systems, which can be achieved using a [build file](https://github.com/marrink-lab/polyply_1.0/wiki/Syntax:-build-file). For the example above, the following build file could be used to build a slab in the middle of a rectangular (10 x 10 x 30 nm) box:
+
+```
+[molecule]
+WT10 0 100
+[rectangle]
+; resname; resid_start; resid_stop; in/out; x (nm); y (nm); z (nm); a (nm); b (nm); c (nm) 
+SER 0 90 in 15 15 15 5 5 5
+LYS 0 90 in 15 15 15 5 5 5
+GLY 0 90 in 15 15 15 5 5 5
+PRO 0 90 in 15 15 15 5 5 5
+ARG 0 90 in 15 15 15 5 5 5
+ASP 0 90 in 15 15 15 5 5 5
+GLN 0 90 in 15 15 15 5 5 5
+TYR 0 90 in 15 15 15 5 5 5
+```
+With a topology file that looks like:
+
+```
+#include "martini_v3.0.0.itp"
+#include "WT10.itp"
+
+[ system ]
+my system
+
+[ molecules ]
+WT10 100
+```
+
+and the following command:
+
+```
+polyply gen_coords -p topol.top -box 10 10 30 -b build.bld -o newbox.gro
+```
+
+Note that this will generate warnings about residues not found. For this purpose, the warnings can be ignored.
+
+
 ## Protein modifications 
 
 As of Polyply v1.7.0, `polyply gen_params` supports modifications of protein. Modification syntax is <resname><resid>:<target>. For example:
