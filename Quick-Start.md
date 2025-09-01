@@ -16,7 +16,7 @@ to implement links between different blocks see the [wiki](https://github.com/ma
 ### Itp file generation
 To generate a linear polymer chain using parameters provided in the library, run:
 ```
-polyply gen_itp -lib <library_name> -name <name> -seq <monomer:#number> -o <name_outfile.itp>
+polyply gen_params -lib <library_name> -name <name> -seq <monomer:#number> -o <name_outfile.itp>
 ```
 
 For more information on how to generate itp files for more complex polymers or how
